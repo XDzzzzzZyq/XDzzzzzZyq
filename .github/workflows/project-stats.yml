@@ -1,0 +1,64 @@
+name: Update project stats
+
+on:
+  schedule:
+    - cron: '23 22 * * *' # Daily at 06:23 Asia/Shanghai (22:23 UTC).
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/stats-repos.json
+      - .github/scripts/**
+      - .github/workflows/project-stats.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-project-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out profile
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install cloc 2.08
+        # Immutable upstream commit for the v2.08 release; no Python packages needed.
+        run: >-
+          curl --fail --silent --show-error --location --retry 3
+          https://raw.githubusercontent.com/AlDanial/cloc/f40b5c1a1011c384b0efdd13948758cf246cffbf/cloc
+          --output "$RUNNER_TEMP/cloc"
+
+      - name: Test updater
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py'
+
+      - name: Count source code and update README
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+          LC_ALL: C.UTF-8
+        run: python .github/scripts/update_stats.py --cloc perl "$RUNNER_TEMP/cloc"
+
+      - name: Commit refreshed stats
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Stats are already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m "chore: refresh project stats"
+          git push origin HEAD:main
