@@ -30,6 +30,16 @@
 [![Update project stats](https://github.com/XDzzzzzZyq/XDzzzzzZyq/actions/workflows/project-stats.yml/badge.svg)](https://github.com/XDzzzzzZyq/XDzzzzzZyq/actions/workflows/project-stats.yml)
 
 <!-- PROJECT-STATS:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats/mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/stats/mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats/desktop-dark.svg">
+  <img width="100%" src="assets/stats/desktop-light.svg" alt="Code and contribution statistics across my selected projects; full data below.">
+</picture>
+
+<details>
+<summary>Full numbers &amp; counted commits</summary>
+
 **146,440 lines of code** across **6 selected repositories**.
 
 My activity in these repositories: **1,245 commits** · **+911,966 lines added** · **−505,508 lines deleted**.
@@ -60,6 +70,8 @@ Shared commits count once in the activity total above; each repository row inclu
 </details>
 
 Updated **2026-12-06 UTC** · Refreshed daily by GitHub Actions.
+
+</details>
 <!-- PROJECT-STATS:END -->
 
 <details>

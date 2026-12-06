@@ -39,3 +39,9 @@ The combined activity total deduplicates commit SHAs shared by multiple selected
 The API-backed activity and persisted-cache approach was inspired by [FLwolfy's workflow](https://github.com/FLwolfy/FLwolfy/blob/main/.github/workflows/update_profile_assets.yml), implemented here independently with SHA-based validation and shared-commit deduplication. Its cards and visual design are not used.
 
 GitHub can disable scheduled workflows in public repositories after 60 days without repository activity. If updates stop, check the Actions page and re-enable the workflow. The last successful date remains visible in the README.
+
+## Visual cards
+
+After the data refresh, `render_stats.py` generates four standalone SVGs in `assets/stats`: light/dark themes for desktop/mobile. The README's `<picture>` selects the appropriate variant, while an expandable table retains exact values and commit links. The cards use system fonts and embedded SVG shapes, with no scripts, external fonts, or image service.
+
+To update the design using the existing snapshot, run `python .github/scripts/render_stats.py`. This does not make network requests, alter the data cache, or invalidate counts. The date comes from the last stats update. Each project bar represents its share of the selected repositories' current source lines; personal activity remains a separate metric.

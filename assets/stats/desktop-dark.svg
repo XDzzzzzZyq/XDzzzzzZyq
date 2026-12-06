@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="614" viewBox="0 0 880 614" role="img" aria-labelledby="title description">
+<title id="title">Code and contributions</title>
+<desc id="description">146,440 source lines across 6 selected repositories. 1,245 authored commits, 911,966 lines added and 505,508 deleted. Updated 2026-12-06 UTC.</desc>
+<rect x="0.5" y="0.5" width="879" height="613" rx="20" fill="#0d1117" stroke="#303945"/>
+<rect x="28" y="28" width="5" height="14" rx="2" fill="#ffab66"/>
+<text x="42" y="39" font-size="10" font-weight="600" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif" letter-spacing="1.6">GITHUB / SELECTED WORK</text>
+<text x="28" y="80" font-size="30" font-weight="650" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">Code &amp; contributions</text>
+<circle cx="742" cy="35" r="3" fill="#78dba9"/>
+<text x="852" y="39" font-size="10" font-weight="600" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif" letter-spacing="1">DAILY REFRESH</text>
+<text x="852" y="79" font-size="12" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">Graphics · Learning · Research</text>
+<rect x="28" y="110" width="194" height="112" rx="12" fill="#32251f"/>
+<text x="44" y="135" font-size="10" font-weight="600" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif" letter-spacing="1.2">SOURCE LINES</text>
+<text x="44" y="179" font-size="34" font-weight="600" text-anchor="start" fill="#ffab66" font-family="Consolas, Menlo, monospace">146,440</text>
+<text x="44" y="204" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">6 selected repositories</text>
+<rect x="238" y="110" width="194" height="112" rx="12" fill="#151b23"/>
+<text x="254" y="135" font-size="10" font-weight="600" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif" letter-spacing="1.2">MY COMMITS</text>
+<text x="254" y="179" font-size="34" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">1,245</text>
+<text x="254" y="204" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">Unique authored commits</text>
+<rect x="448" y="110" width="194" height="112" rx="12" fill="#151b23"/>
+<text x="464" y="135" font-size="10" font-weight="600" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif" letter-spacing="1.2">LINES ADDED</text>
+<text x="464" y="179" font-size="32.142857142857146" font-weight="600" text-anchor="start" fill="#78dba9" font-family="Consolas, Menlo, monospace">+911,966</text>
+<text x="464" y="204" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">Cumulative history</text>
+<rect x="658" y="110" width="194" height="112" rx="12" fill="#151b23"/>
+<text x="674" y="135" font-size="10" font-weight="600" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif" letter-spacing="1.2">LINES DELETED</text>
+<text x="674" y="179" font-size="32.142857142857146" font-weight="600" text-anchor="start" fill="#eaa0b0" font-family="Consolas, Menlo, monospace">−505,508</text>
+<text x="674" y="204" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">Cumulative history</text>
+<text x="28" y="265" font-size="18" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">Project footprint</text>
+<text x="852" y="265" font-size="11" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">Current source · Personal activity</text>
+<rect x="28" y="294" width="404" height="70" rx="12" fill="#151b23"/>
+<circle cx="45" cy="317" r="3.5" fill="#ffab66"/>
+<text x="57" y="322" font-size="14" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">Neurus</text>
+<text x="416" y="322" font-size="17" font-weight="600" text-anchor="end" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">98,867</text>
+<text x="44" y="342" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">347 authored commits</text>
+<text x="416" y="342" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">67.5% of source</text>
+<rect x="44" y="352" width="372" height="3" rx="1.5" fill="#29313d"/>
+<rect x="44" y="352" width="251.151" height="3" rx="1.5" fill="#ffab66"/>
+<rect x="448" y="294" width="404" height="70" rx="12" fill="#151b23"/>
+<circle cx="465" cy="317" r="3.5" fill="#7bc7ef"/>
+<text x="477" y="322" font-size="14" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">OpenGL</text>
+<text x="836" y="322" font-size="17" font-weight="600" text-anchor="end" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">28,937</text>
+<text x="464" y="342" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">628 authored commits</text>
+<text x="836" y="342" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">19.8% of source</text>
+<rect x="464" y="352" width="372" height="3" rx="1.5" fill="#29313d"/>
+<rect x="464" y="352" width="73.5084" height="3" rx="1.5" fill="#7bc7ef"/>
+<rect x="28" y="378" width="404" height="70" rx="12" fill="#151b23"/>
+<circle cx="45" cy="401" r="3.5" fill="#d8c27a"/>
+<text x="57" y="406" font-size="14" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">dku-splat</text>
+<text x="416" y="406" font-size="17" font-weight="600" text-anchor="end" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">3,213</text>
+<text x="44" y="426" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">77 authored commits</text>
+<text x="416" y="426" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">2.2% of source</text>
+<rect x="44" y="436" width="372" height="3" rx="1.5" fill="#29313d"/>
+<rect x="44" y="436" width="8.16195" height="3" rx="1.5" fill="#d8c27a"/>
+<rect x="448" y="378" width="404" height="70" rx="12" fill="#151b23"/>
+<circle cx="465" cy="401" r="3.5" fill="#bda4ef"/>
+<text x="477" y="406" font-size="14" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">b-pinn-kalman-filter</text>
+<text x="836" y="406" font-size="17" font-weight="600" text-anchor="end" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">9,368</text>
+<text x="464" y="426" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">77 authored commits</text>
+<text x="836" y="426" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">6.4% of source</text>
+<rect x="464" y="436" width="372" height="3" rx="1.5" fill="#29313d"/>
+<rect x="464" y="436" width="23.7974" height="3" rx="1.5" fill="#bda4ef"/>
+<rect x="28" y="462" width="404" height="70" rx="12" fill="#151b23"/>
+<circle cx="45" cy="485" r="3.5" fill="#78dba9"/>
+<text x="57" y="490" font-size="14" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">PinFuse</text>
+<text x="416" y="490" font-size="17" font-weight="600" text-anchor="end" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">2,589</text>
+<text x="44" y="510" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">2 authored commits</text>
+<text x="416" y="510" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">1.8% of source</text>
+<rect x="44" y="520" width="372" height="3" rx="1.5" fill="#29313d"/>
+<rect x="44" y="520" width="6.57681" height="3" rx="1.5" fill="#78dba9"/>
+<rect x="448" y="462" width="404" height="70" rx="12" fill="#151b23"/>
+<circle cx="465" cy="485" r="3.5" fill="#eaa0b0"/>
+<text x="477" y="490" font-size="14" font-weight="600" text-anchor="start" fill="#f0f3f7" font-family="Arial, Helvetica, sans-serif">cuda-vision</text>
+<text x="836" y="490" font-size="17" font-weight="600" text-anchor="end" fill="#f0f3f7" font-family="Consolas, Menlo, monospace">3,466</text>
+<text x="464" y="510" font-size="10.5" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">114 authored commits</text>
+<text x="836" y="510" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">2.4% of source</text>
+<rect x="464" y="520" width="372" height="3" rx="1.5" fill="#29313d"/>
+<rect x="464" y="520" width="8.80464" height="3" rx="1.5" fill="#eaa0b0"/>
+<text x="28" y="564" font-size="11" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">1,201 source files · 6 repositories</text>
+<text x="852" y="564" font-size="10.5" font-weight="400" text-anchor="end" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">06 Dec 2026 · UTC</text>
+<text x="28" y="586" font-size="10" font-weight="400" text-anchor="start" fill="#9daab9" font-family="Arial, Helvetica, sans-serif">Repository source totals and personal editing history.</text>
+</svg>
