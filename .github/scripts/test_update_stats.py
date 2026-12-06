@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -45,10 +46,13 @@ class StatsTests(unittest.TestCase):
         self.assertIn("**+12 lines added**", block)
         self.assertIn("**−3 lines deleted**", block)
 
-    def test_activity_paginates_at_fixed_commit_and_author(self):
+    def test_activity_paginates_at_fixed_commit_and_matches_author(self):
         def page(oid, more, cursor):
             return json.dumps({"data": {"repository": {"object": {"history": {
-                "nodes": [{"oid": oid, "additions": 10, "deletions": 2}],
+                "nodes": [{"oid": oid, "additions": 10, "deletions": 2,
+                           "author": {"name": "User", "email": "user@example.com", "user": {"id": "author-id"}}},
+                          {"oid": "someone-else", "additions": 100, "deletions": 20,
+                           "author": {"name": "Someone else", "email": "other@example.com", "user": {"id": "other-id"}}}],
                 "pageInfo": {"hasNextPage": more, "endCursor": cursor},
             }}}}})
         with patch.object(update_stats, "run", side_effect=[page("a", True, "next"), page("b", False, None)]) as mocked:
@@ -56,7 +60,26 @@ class StatsTests(unittest.TestCase):
         self.assertEqual(set(activity), {"a", "b"})
         variables = [json.loads(call.kwargs["input"])["variables"] for call in mocked.call_args_list]
         self.assertEqual([v["cursor"] for v in variables], [None, "next"])
-        self.assertTrue(all(v["commit"] == "fixed-sha" and v["author"] == "author-id" for v in variables))
+        self.assertTrue(all(v["commit"] == "fixed-sha" for v in variables))
+
+    def test_aliases_match_exact_identity_without_claiming_other_accounts(self):
+        aliases = {"email_hashes": [hashlib.sha256(b"school@example.edu").hexdigest()],
+                   "unlinked_names": ["Yuqian Zhang"]}
+        matched = [
+            {"name": "Different name", "user": {"id": "mine"}},
+            {"name": "Alias", "email": " School@Example.edu ", "user": None},
+            {"name": "  yuqian   ZHANG ", "email": "unlinked@example.com", "user": None},
+        ]
+        unmatched = [
+            {"name": "Yuqian Zhang", "email": "other@example.com", "user": {"id": "someone-else"}},
+            {"name": "Yuqian Zhang Jr.", "user": None},
+            {"name": "Unknown", "email": "other@example.com", "user": None},
+            {},
+        ]
+        for author in matched:
+            self.assertTrue(update_stats.matches_author(author, "mine", aliases), author)
+        for author in unmatched:
+            self.assertFalse(update_stats.matches_author(author, "mine", aliases), author)
 
     def test_cache_reuses_same_sha_but_invalidates_changes(self):
         config = {"github_user": "user", "repositories": [{"repo": "owner/a"}]}

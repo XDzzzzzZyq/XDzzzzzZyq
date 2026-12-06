@@ -15,12 +15,12 @@ ROOT = Path(__file__).resolve().parents[2]
 START = "<!-- PROJECT-STATS:START -->"
 END = "<!-- PROJECT-STATS:END -->"
 ACTIVITY_QUERY = """
-query($owner: String!, $name: String!, $commit: GitObjectID!, $author: ID!, $cursor: String) {
+query($owner: String!, $name: String!, $commit: GitObjectID!, $cursor: String) {
   repository(owner: $owner, name: $name) {
     object(oid: $commit) {
       ... on Commit {
-        history(first: 100, after: $cursor, author: {id: $author}) {
-          nodes { oid additions deletions }
+        history(first: 100, after: $cursor) {
+          nodes { oid additions deletions author { name email user { id } } }
           pageInfo { hasNextPage endCursor }
         }
       }
@@ -44,21 +44,35 @@ def github(endpoint):
     return json.loads(run(["gh", "api", endpoint]))
 
 
-def personal_activity(repo, commit, author):
+def matches_author(author, user_id, aliases):
+    linked_user = author.get("user") or {}
+    if linked_user.get("id") == user_id:
+        return True
+    email = author.get("email", "").strip().casefold()
+    if email and hashlib.sha256(email.encode("utf-8")).hexdigest() in aliases.get("email_hashes", []):
+        return True
+    # Names are not unique: never override attribution to another GitHub account.
+    name = " ".join(author.get("name", "").split()).casefold()
+    names = {" ".join(value.split()).casefold() for value in aliases.get("unlinked_names", [])}
+    return not linked_user and bool(name) and name in names
+
+
+def personal_activity(repo, commit, author, aliases=None):
     owner, name = repo.split("/")
     activity = {}
     cursor = None
     while True:
         payload = {"query": ACTIVITY_QUERY, "variables": {
             "owner": owner, "name": name, "commit": commit,
-            "author": author, "cursor": cursor,
+            "cursor": cursor,
         }}
         response = json.loads(run(["gh", "api", "graphql", "--input", "-"], input=json.dumps(payload)))
         if response.get("errors"):
             raise RuntimeError(f"GitHub activity query failed: {response['errors']}")
         history = response["data"]["repository"]["object"]["history"]
         for node in history["nodes"]:
-            activity[node["oid"]] = {"added": node["additions"], "deleted": node["deletions"]}
+            if matches_author(node.get("author") or {}, author, aliases or {}):
+                activity[node["oid"]] = {"added": node["additions"], "deleted": node["deletions"]}
         if not history["pageInfo"]["hasNextPage"]:
             return activity
         next_cursor = history["pageInfo"]["endCursor"]
@@ -127,13 +141,16 @@ def count_repository(repository, config, work, cloc):
     return {**repository, "commit": commit, "code": total["code"], "files": total["nFiles"]}
 
 
-def collect_stats(config, work, cloc, cache):
+def cache_fingerprint(config, counter_version, author):
     # Normalize script line endings so local Windows and CI runs use the same key.
     rules = json.dumps(config, sort_keys=True) + Path(__file__).read_text(encoding="utf-8")
-    rules += run(cloc + ["--version"])
+    return hashlib.sha256((rules + counter_version + author).encode("utf-8")).hexdigest()
+
+
+def collect_stats(config, work, cloc, cache):
+    counter_version = run(cloc + ["--version"])
     author = github(f"users/{config['github_user']}")["node_id"]
-    rules += author
-    fingerprint = hashlib.sha256(rules.encode("utf-8")).hexdigest()
+    fingerprint = cache_fingerprint(config, counter_version, author)
     previous = cache.get("repositories", {}) if cache.get("fingerprint") == fingerprint else {}
     results = []
     for repository in config["repositories"]:
@@ -147,7 +164,7 @@ def collect_stats(config, work, cloc, cache):
         print(f"{repo}: refreshing source and personal activity", flush=True)
         result = count_repository(repository, config, work, cloc)
         # Use the counted commit even if the branch advanced during the clone.
-        result["activity"] = personal_activity(repo, result["commit"], author)
+        result["activity"] = personal_activity(repo, result["commit"], author, config.get("author_aliases", {}))
         print(f"{repo}: {len(result['activity']):,} authored commits", flush=True)
         results.append(result)
     return results, {"fingerprint": fingerprint, "repositories": {row["repo"]: row for row in results}}

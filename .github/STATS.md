@@ -30,7 +30,9 @@ The updater writes only between `PROJECT-STATS` markers in `README.md`, after **
 
 ## Personal activity and caching
 
-`github_user` selects the author account. GitHub's GraphQL API supplies authored commits and additions/deletions from the history reachable at each counted default-branch commit. GitHub account attribution determines which commits qualify; commits using unlinked emails may be absent. These are cumulative edits to all text files, including documentation, generated files, and repeated edits—not current source lines or a measure of code ownership.
+`github_user` selects the author account. GitHub's GraphQL API supplies commits and additions/deletions from the history reachable at each counted default-branch commit. The updater matches the linked account, confirmed email aliases, or exact configured names for authors that GitHub has not linked to an account. A name match never overrides attribution to another GitHub account. These are cumulative edits to all text files, including documentation, generated files, and repeated edits—not current source lines or a measure of code ownership.
+
+`author_aliases.email_hashes` contains SHA-256 hashes of trimmed, lowercase email addresses, so the school address is not written verbatim in this public repository. `author_aliases.unlinked_names` contains confirmed names, compared case-insensitively with normalized whitespace. Hashes identify aliases; they are not secret credentials. Add aliases only for identities the author has confirmed. The public PinFuse repository has a short published history; development commits in another repository are not automatically included.
 
 The combined activity total deduplicates commit SHAs shared by multiple selected repositories. Per-repository rows retain their individual histories. Source totals remain the sum of the selected repositories.
 
@@ -44,4 +46,4 @@ GitHub can disable scheduled workflows in public repositories after 60 days with
 
 After the data refresh, `render_stats.py` generates four standalone SVGs in `assets/stats`: light/dark themes for desktop/mobile. The README's `<picture>` selects the appropriate variant, while an expandable table retains exact values and commit links. The cards use system fonts and embedded SVG shapes, with no scripts, external fonts, or image service.
 
-To update the design using the existing snapshot, run `python .github/scripts/render_stats.py`. This does not make network requests, alter the data cache, or invalidate counts. The date comes from the last stats update. Each project bar represents its share of the selected repositories' current source lines; personal activity remains a separate metric.
+To update the design using the existing snapshot, run `python .github/scripts/render_stats.py`. This does not make network requests, alter the data cache, or invalidate counts. The date comes from the last stats update. Project cards show current source lines and file counts. They do not show ownership percentages or use commit counts to imply how much code the author wrote; personal activity is kept separate.

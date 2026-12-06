@@ -45,7 +45,7 @@ def render_svg(rows, date, theme, mobile=False):
                 f"Updated {date} UTC.")
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">',
-           '<title id="title">Code and contributions</title>',
+           '<title id="title">Code and activity</title>',
            f'<desc id="description">{escape(subtitle)}</desc>']
 
     def rect(x, y, w, h, fill, radius=12, stroke=None):
@@ -64,7 +64,7 @@ def render_svg(rows, date, theme, mobile=False):
     rect(0.5, 0.5, width - 1, height - 1, colors["background"], 20, colors["border"])
     rect(margin, 28, 5, 14, colors["accent"], 2)
     text(margin + 14, 39, "GITHUB / SELECTED WORK", 10, colors["muted"], 600, spacing=1.6)
-    text(margin, 80, "Code & contributions", 26 if mobile else 30, weight=650)
+    text(margin, 80, "Code & activity", 26 if mobile else 30, weight=650)
     if not mobile:
         svg.append(f'<circle cx="{width - margin - 110}" cy="35" r="3" fill="{colors["added"]}"/>')
         text(width - margin, 39, "DAILY REFRESH", 10, colors["muted"], 600, "end", spacing=1)
@@ -72,7 +72,7 @@ def render_svg(rows, date, theme, mobile=False):
 
     metrics = [
         ("SOURCE LINES", f"{source_total:,}", f"{len(rows)} selected repositories", colors["accent"]),
-        ("MY COMMITS", f"{len(activity):,}", "Unique authored commits", colors["text"]),
+        ("MY COMMITS", f"{len(activity):,}", "Matched commit history", colors["text"]),
         ("LINES ADDED", f"+{added:,}", "Cumulative history", colors["added"]),
         ("LINES DELETED", f"−{deleted:,}", "Cumulative history", colors["deleted"]),
     ]
@@ -90,7 +90,7 @@ def render_svg(rows, date, theme, mobile=False):
 
     text(margin, projects_y - 29, "Project footprint", 18, weight=600)
     if not mobile:
-        text(width - margin, projects_y - 29, "Current source · Personal activity", 11,
+        text(width - margin, projects_y - 29, "Current repository source", 11,
              colors["muted"], anchor="end")
     for index, row in enumerate(rows):
         x = margin + (index % columns) * (project_width + gap)
@@ -100,14 +100,8 @@ def render_svg(rows, date, theme, mobile=False):
         svg.append(f'<circle cx="{x + 17:g}" cy="{y + 23:g}" r="3.5" fill="{color}"/>')
         text(x + 29, y + 28, row["name"], 14, weight=600)
         text(x + project_width - 16, y + 28, f"{row['code']:,}", 17, weight=600, anchor="end", number=True)
-        commits = len(row["activity"])
-        text(x + 16, y + 48, f"{commits:,} authored commits", 10.5, colors["muted"])
-        share = row["code"] / source_total if source_total else 0
-        text(x + project_width - 16, y + 48, f"{share:.1%} of source", 10.5, colors["muted"], anchor="end")
-        bar_width = project_width - 32
-        rect(x + 16, y + 58, bar_width, 3, colors["track"], 1.5)
-        if share:
-            rect(x + 16, y + 58, bar_width * share, 3, color, 1.5)
+        text(x + 16, y + 50, f"{row['files']:,} source files", 10.5, colors["muted"])
+        text(x + project_width - 16, y + 50, "source lines", 10.5, colors["muted"], anchor="end")
 
     formatted_date = Date.fromisoformat(date).strftime("%d %b %Y")
     text(margin, footer_y, f"{files:,} source files · {len(rows)} repositories", 11, colors["muted"])
@@ -123,7 +117,7 @@ def render_readme(rows, date):
         '  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats/mobile-dark.svg">',
         '  <source media="(max-width: 600px)" srcset="assets/stats/mobile-light.svg">',
         '  <source media="(prefers-color-scheme: dark)" srcset="assets/stats/desktop-dark.svg">',
-        '  <img width="100%" src="assets/stats/desktop-light.svg" alt="Code and contribution statistics across my selected projects; full data below.">',
+        '  <img width="100%" src="assets/stats/desktop-light.svg" alt="Source size and commit activity across my selected projects; full data below.">',
         "</picture>", "", "<details>", "<summary>Full numbers &amp; counted commits</summary>", "",
         render_stats(rows, date), "", "</details>",
     ])

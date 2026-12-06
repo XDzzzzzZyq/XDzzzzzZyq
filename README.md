@@ -14,17 +14,6 @@
 
 ---
 
-### 🛠️ Selected projects
-
-| Project | What I'm building | Activity |
-| :--- | :--- | :--- |
-| [**Neurus**](https://github.com/XDzZyq/Neurus) | Real-time neural rendering framework. [Docs ↗](https://xdzzyq.github.io/Neurus/) | [![Last commit](https://img.shields.io/github/last-commit/XDzZyq/Neurus?style=flat-square&color=FD9843&label=updated)](https://github.com/XDzZyq/Neurus/commits) |
-| [**OpenGL**](https://github.com/XDzzzzzZyq/OpengL) | OpenGL renderer and graphics experiments. | [![Last commit](https://img.shields.io/github/last-commit/XDzzzzzZyq/OpengL?style=flat-square&color=FD9843&label=updated)](https://github.com/XDzzzzzZyq/OpengL/commits) |
-| [**dku-splat**](https://github.com/XDzzzzzZyq/dku-splat) | Reflective Gaussian splatting in the browser for DKU campus navigation. | [![Last commit](https://img.shields.io/github/last-commit/XDzzzzzZyq/dku-splat?style=flat-square&color=FD9843&label=updated)](https://github.com/XDzzzzzZyq/dku-splat/commits) |
-| [**b-pinn-kalman-filter**](https://github.com/XDzzzzzZyq/b-pinn-kalman-filter) | Bayesian physics-informed learning and Kalman filtering for inverse problems. | [![Last commit](https://img.shields.io/github/last-commit/XDzzzzzZyq/b-pinn-kalman-filter?style=flat-square&color=FD9843&label=updated)](https://github.com/XDzzzzzZyq/b-pinn-kalman-filter/commits) |
-| [**PinFuse**](https://github.com/yi-zhang-compbio-lab/PinFuse) | Physics-informed denoising of high-resolution spatial transcriptomics. | [![Last commit](https://img.shields.io/github/last-commit/yi-zhang-compbio-lab/PinFuse?style=flat-square&color=FD9843&label=updated)](https://github.com/yi-zhang-compbio-lab/PinFuse/commits) |
-| [**cuda-vision**](https://github.com/XDzzzzzZyq/cuda-vision) | CUDA-accelerated image processing and computer vision. | [![Last commit](https://img.shields.io/github/last-commit/XDzzzzzZyq/cuda-vision?style=flat-square&color=FD9843&label=updated)](https://github.com/XDzzzzzZyq/cuda-vision/commits) |
-
 ### 📊 Code across projects
 
 [![Update project stats](https://github.com/XDzzzzzZyq/XDzzzzzZyq/actions/workflows/project-stats.yml/badge.svg)](https://github.com/XDzzzzzZyq/XDzzzzzZyq/actions/workflows/project-stats.yml)
@@ -34,7 +23,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats/mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/stats/mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats/desktop-dark.svg">
-  <img width="100%" src="assets/stats/desktop-light.svg" alt="Code and contribution statistics across my selected projects; full data below.">
+  <img width="100%" src="assets/stats/desktop-light.svg" alt="Source size and commit activity across my selected projects; full data below.">
 </picture>
 
 <details>
@@ -81,7 +70,7 @@ Source-code lines on each repository's default branch, counted with [cloc](https
 
 These are repository totals, including collaborative and inherited code—not a measure of my individual contributions. [Counting rules](.github/stats-repos.json) · [Automation setup](.github/STATS.md)
 
-Personal activity counts commits GitHub associates with my account in these default-branch histories. Lines added/deleted measure cumulative edits to all text files, including documentation and generated files; they are separate from the current source-code totals. Shared commits are counted once in the combined activity total.
+Personal activity matches my GitHub account and configured author aliases in these default-branch histories. Lines added/deleted measure cumulative edits to all text files, including documentation and generated files; they are separate from the current source-code totals. Shared commits are counted once in the combined activity total. Commit counts describe recorded activity, not project ownership or the share of code I wrote.
 
 </details>
 
