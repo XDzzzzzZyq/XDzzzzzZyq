@@ -33,13 +33,72 @@ class StatsTests(unittest.TestCase):
             self.assertFalse(selected(path, config, repo), path)
 
     def test_totals_and_commit_links(self):
-        rows = [{"name": "A", "repo": "owner/a", "code": 1000, "files": 2, "commit": "a" * 40},
-                {"name": "B", "repo": "owner/b", "code": 50, "files": 1, "commit": "b" * 40}]
+        shared = {"c" * 40: {"added": 12, "deleted": 3}}
+        rows = [{"name": "A", "repo": "owner/a", "code": 1000, "files": 2, "commit": "a" * 40, "activity": shared},
+                {"name": "B", "repo": "owner/b", "code": 50, "files": 1, "commit": "b" * 40, "activity": shared}]
         block = render_stats(rows, "2026-12-06")
         self.assertIn("**1,050 lines of code**", block)
         self.assertIn("**2 selected repositories**", block)
         self.assertIn("https://github.com/owner/a/tree/" + "a" * 40, block)
         self.assertIn("2026-12-06 UTC", block)
+        self.assertIn("**1 commits**", block)
+        self.assertIn("**+12 lines added**", block)
+        self.assertIn("**−3 lines deleted**", block)
+
+    def test_activity_paginates_at_fixed_commit_and_author(self):
+        def page(oid, more, cursor):
+            return json.dumps({"data": {"repository": {"object": {"history": {
+                "nodes": [{"oid": oid, "additions": 10, "deletions": 2}],
+                "pageInfo": {"hasNextPage": more, "endCursor": cursor},
+            }}}}})
+        with patch.object(update_stats, "run", side_effect=[page("a", True, "next"), page("b", False, None)]) as mocked:
+            activity = update_stats.personal_activity("owner/repo", "fixed-sha", "author-id")
+        self.assertEqual(set(activity), {"a", "b"})
+        variables = [json.loads(call.kwargs["input"])["variables"] for call in mocked.call_args_list]
+        self.assertEqual([v["cursor"] for v in variables], [None, "next"])
+        self.assertTrue(all(v["commit"] == "fixed-sha" and v["author"] == "author-id" for v in variables))
+
+    def test_cache_reuses_same_sha_but_invalidates_changes(self):
+        config = {"github_user": "user", "repositories": [{"repo": "owner/a"}]}
+        row = {"repo": "owner/a", "commit": "sha-a", "code": 1, "files": 1}
+        with (patch.object(update_stats, "run", return_value="2.08"),
+              patch.object(update_stats, "github", side_effect=lambda path: {"node_id": "user-id"} if path.startswith("users/") else {"sha": row["commit"]}),
+              patch.object(update_stats, "count_repository", side_effect=lambda *args: dict(row)) as counter,
+              patch.object(update_stats, "personal_activity", return_value={}) as activity):
+            _, cache = update_stats.collect_stats(config, Path("unused"), ["cloc"], {})
+            update_stats.collect_stats(config, Path("unused"), ["cloc"], cache)
+            self.assertEqual(counter.call_count, 1)
+            self.assertEqual(activity.call_count, 1)
+            # Same history length, different SHA must invalidate the cached snapshot.
+            row["commit"] = "rewritten-sha"
+            _, cache = update_stats.collect_stats(config, Path("unused"), ["cloc"], cache)
+            self.assertEqual(counter.call_count, 2)
+            config["exclude_dirs"] = ["vendor"]
+            update_stats.collect_stats(config, Path("unused"), ["cloc"], cache)
+            self.assertEqual(counter.call_count, 3)
+
+    def test_source_selection_does_not_request_blob_sizes(self):
+        config = {"extensions": [".py"], "filenames": [], "exclude_dirs": [], "exclude_globs": []}
+        repository = {"name": "A", "repo": "owner/a", "exclude_paths": ["vendor"]}
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            def command(args, **kwargs):
+                if "ls-tree" in args:
+                    self.assertIn("-rz", args)
+                    return "100644 blob a\tsrc/code.py\0" + "100644 blob b\tsrc/empty.py\0" + "100644 blob c\tvendor/lib.py\0" + "120000 blob d\tlink.py\0"
+                if "restore" in args:
+                    self.assertEqual(kwargs["input"], "src/code.py\0src/empty.py\0")
+                    source = work / "owner--a/src"
+                    source.mkdir(parents=True)
+                    (source / "code.py").write_text("print(1)\n")
+                    (source / "empty.py").write_text("")
+                if args[0] == "cloc":
+                    self.assertEqual((work / "source-files.txt").read_text(), "src/code.py\n")
+                    return json.dumps({"SUM": {"nFiles": 1, "code": 1}})
+                return "sha"
+            with patch.object(update_stats, "run", side_effect=command):
+                result = update_stats.count_repository(repository, config, work, ["cloc"])
+            self.assertEqual(result["files"], 1)
 
     def test_failed_count_keeps_previous_snapshot(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -52,7 +111,7 @@ class StatsTests(unittest.TestCase):
             readme.write_bytes(original)
             with (patch.object(update_stats, "ROOT", root),
                   patch("sys.argv", ["update_stats.py"]),
-                  patch.object(update_stats, "count_repository", side_effect=[{}, RuntimeError("offline")])):
+                  patch.object(update_stats, "collect_stats", side_effect=RuntimeError("offline"))):
                 with self.assertRaisesRegex(RuntimeError, "offline"):
                     update_stats.main()
             self.assertEqual(readme.read_bytes(), original)

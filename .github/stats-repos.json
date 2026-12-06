@@ -1,4 +1,5 @@
 {
+  "github_user": "XDzzzzzZyq",
   "extensions": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".cu", ".cuh", ".glsl", ".vert", ".frag", ".geom", ".comp", ".tesc", ".tese", ".wgsl", ".py", ".ipynb", ".js", ".jsx", ".ts", ".tsx", ".html", ".css", ".scss", ".qml", ".mm", ".cmake", ".sh"],
   "filenames": ["CMakeLists.txt", "Makefile", "Dockerfile"],
   "exclude_dirs": [".git", ".github", ".agents", ".claude", ".opencode", ".venv", "venv", "node_modules", "__pycache__", ".ipynb_checkpoints", "build", "dist", "vendor", "third_party", "third-party", "external", "docs"],

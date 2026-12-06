@@ -17,7 +17,7 @@ To change the selection, edit `repositories` in `stats-repos.json`. Each entry h
 
 ## Local run
 
-With Python 3.10+, Git, Perl, and cloc 2.08 installed:
+With Python 3.10+, Git, GitHub CLI (`gh`, authenticated), Perl, and cloc 2.08 installed:
 
 ```sh
 python -m unittest discover -s .github/scripts -p 'test_*.py'
@@ -27,5 +27,15 @@ python .github/scripts/update_stats.py --cloc perl /path/to/cloc
 ```
 
 The updater writes only between `PROJECT-STATS` markers in `README.md`, after **all selected repositories** have been counted successfully. An unavailable repository, failed counter, missing marker, or uncounted selected file fails the run without replacing the previous snapshot. The workflow badge links to logs for diagnosis.
+
+## Personal activity and caching
+
+`github_user` selects the author account. GitHub's GraphQL API supplies authored commits and additions/deletions from the history reachable at each counted default-branch commit. GitHub account attribution determines which commits qualify; commits using unlinked emails may be absent. These are cumulative edits to all text files, including documentation, generated files, and repeated edits—not current source lines or a measure of code ownership.
+
+The combined activity total deduplicates commit SHAs shared by multiple selected repositories. Per-repository rows retain their individual histories. Source totals remain the sum of the selected repositories.
+
+`.github/stats-cache.json` stores the source counts and per-commit activity data. Every run checks the public default-branch SHA; unchanged repositories reuse their cached results. Changes to the author, repository selection, counting rules, script, or cloc version invalidate the cache. If GitHub attribution changes without a new commit, remove the cache file and rerun to refresh it. The built-in workflow token is passed to `gh`; no personal token is required for these public repositories.
+
+The API-backed activity and persisted-cache approach was inspired by [FLwolfy's workflow](https://github.com/FLwolfy/FLwolfy/blob/main/.github/workflows/update_profile_assets.yml), implemented here independently with SHA-based validation and shared-commit deduplication. Its cards and visual design are not used.
 
 GitHub can disable scheduled workflows in public repositories after 60 days without repository activity. If updates stop, check the Actions page and re-enable the workflow. The last successful date remains visible in the README.

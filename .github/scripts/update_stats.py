@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 from fnmatch import fnmatch
+import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -13,6 +14,20 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 START = "<!-- PROJECT-STATS:START -->"
 END = "<!-- PROJECT-STATS:END -->"
+ACTIVITY_QUERY = """
+query($owner: String!, $name: String!, $commit: GitObjectID!, $author: ID!, $cursor: String) {
+  repository(owner: $owner, name: $name) {
+    object(oid: $commit) {
+      ... on Commit {
+        history(first: 100, after: $cursor, author: {id: $author}) {
+          nodes { oid additions deletions }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }
+  }
+}
+"""
 
 
 def run(args, *, cwd=None, input=None):
@@ -23,6 +38,33 @@ def run(args, *, cwd=None, input=None):
     if result.returncode:
         raise RuntimeError(f"Command failed: {args[0]}\n{result.stderr}\n{result.stdout}")
     return result.stdout.strip()
+
+
+def github(endpoint):
+    return json.loads(run(["gh", "api", endpoint]))
+
+
+def personal_activity(repo, commit, author):
+    owner, name = repo.split("/")
+    activity = {}
+    cursor = None
+    while True:
+        payload = {"query": ACTIVITY_QUERY, "variables": {
+            "owner": owner, "name": name, "commit": commit,
+            "author": author, "cursor": cursor,
+        }}
+        response = json.loads(run(["gh", "api", "graphql", "--input", "-"], input=json.dumps(payload)))
+        if response.get("errors"):
+            raise RuntimeError(f"GitHub activity query failed: {response['errors']}")
+        history = response["data"]["repository"]["object"]["history"]
+        for node in history["nodes"]:
+            activity[node["oid"]] = {"added": node["additions"], "deleted": node["deletions"]}
+        if not history["pageInfo"]["hasNextPage"]:
+            return activity
+        next_cursor = history["pageInfo"]["endCursor"]
+        if not next_cursor or next_cursor == cursor:
+            raise ValueError("GitHub returned a non-advancing history cursor")
+        cursor = next_cursor
 
 
 def selected(path, config, repository):
@@ -49,13 +91,15 @@ def count_repository(repository, config, work, cloc):
          "--no-checkout", f"https://github.com/{repo}.git", str(checkout)])
     git = ["git", "-c", "core.fsmonitor=false", "-C", str(checkout)]
     commit = run(git + ["rev-parse", "HEAD"])
-    entries = run(git + ["ls-tree", "-rlz", "HEAD"]).split("\0")
+    # --long asks for blob sizes, which can fetch every blob in a partial clone.
+    # Enumerate tree metadata only, then filter before downloading any contents.
+    entries = run(git + ["ls-tree", "-rz", "HEAD"]).split("\0")
     files = []
     for entry in filter(None, entries):
         metadata, path = entry.split("\t", 1)
-        mode, kind, _, size = metadata.split()
+        mode, kind, _ = metadata.split()
         # Exclude submodules and symlinks, even with a source-like extension.
-        if (kind == "blob" and mode in {"100644", "100755"} and int(size) > 0
+        if (kind == "blob" and mode in {"100644", "100755"}
                 and selected(path, config, repository)):
             if "\n" in path or "\r" in path:
                 raise ValueError(f"Unsupported newline in file path: {path!r}")
@@ -66,6 +110,9 @@ def count_repository(repository, config, work, cloc):
                "-c", "filter.lfs.required=false", "restore", "--source=HEAD",
                "--worktree", "--pathspec-from-file=-", "--pathspec-file-nul"],
         input="\0".join(files) + "\0")
+    files = [path for path in files if (checkout / path).stat().st_size > 0]
+    if not files:
+        raise ValueError(f"No nonempty source files selected for {repo}")
     file_list = work / "source-files.txt"
     file_list.write_text("\n".join(files) + "\n", encoding="utf-8")
     report = json.loads(run(cloc + [
@@ -80,10 +127,44 @@ def count_repository(repository, config, work, cloc):
     return {**repository, "commit": commit, "code": total["code"], "files": total["nFiles"]}
 
 
+def collect_stats(config, work, cloc, cache):
+    # Normalize script line endings so local Windows and CI runs use the same key.
+    rules = json.dumps(config, sort_keys=True) + Path(__file__).read_text(encoding="utf-8")
+    rules += run(cloc + ["--version"])
+    author = github(f"users/{config['github_user']}")["node_id"]
+    rules += author
+    fingerprint = hashlib.sha256(rules.encode("utf-8")).hexdigest()
+    previous = cache.get("repositories", {}) if cache.get("fingerprint") == fingerprint else {}
+    results = []
+    for repository in config["repositories"]:
+        repo = repository["repo"]
+        head = github(f"repos/{repo}/commits/HEAD")["sha"]
+        cached = previous.get(repo)
+        if cached and cached["commit"] == head:
+            print(f"{repo}: unchanged; using cached source and activity counts", flush=True)
+            results.append(cached)
+            continue
+        print(f"{repo}: refreshing source and personal activity", flush=True)
+        result = count_repository(repository, config, work, cloc)
+        # Use the counted commit even if the branch advanced during the clone.
+        result["activity"] = personal_activity(repo, result["commit"], author)
+        print(f"{repo}: {len(result['activity']):,} authored commits", flush=True)
+        results.append(result)
+    return results, {"fingerprint": fingerprint, "repositories": {row["repo"]: row for row in results}}
+
+
 def render_stats(results, date):
+    # A commit shared by multiple selected repositories contributes only once.
+    unique_activity = {}
+    for row in results:
+        unique_activity.update(row["activity"])
+    added = sum(commit["added"] for commit in unique_activity.values())
+    deleted = sum(commit["deleted"] for commit in unique_activity.values())
     lines = [
         f"**{sum(row['code'] for row in results):,} lines of code** across "
         f"**{len(results)} selected repositories**.", "",
+        f"My activity in these repositories: **{len(unique_activity):,} commits** · "
+        f"**+{added:,} lines added** · **−{deleted:,} lines deleted**.", "",
         "| Repository | Code lines | Source files | Snapshot |",
         "| :--- | ---: | ---: | :--- |",
     ]
@@ -91,6 +172,16 @@ def render_stats(results, date):
         url = f"https://github.com/{row['repo']}"
         lines.append(f"| [{row['name']}]({url}) | {row['code']:,} | {row['files']:,} | "
                      f"[`{row['commit'][:7]}`]({url}/tree/{row['commit']}) |")
+    lines += ["", "<details>", "<summary>My contributions by project</summary>", "",
+              "| Repository | Authored commits | Lines added | Lines deleted |",
+              "| :--- | ---: | ---: | ---: |"]
+    for row in results:
+        activity = row["activity"]
+        lines.append(f"| {row['name']} | {len(activity):,} | "
+                     f"+{sum(item['added'] for item in activity.values()):,} | "
+                     f"−{sum(item['deleted'] for item in activity.values()):,} |")
+    lines += ["", "Shared commits count once in the activity total above; each repository row includes its own history.",
+              "", "</details>"]
     lines += ["", f"Updated **{date} UTC** · Refreshed daily by GitHub Actions."]
     return "\n".join(lines)
 
@@ -114,13 +205,15 @@ def main():
     # Preserve the surrounding bytes, including existing line endings.
     readme = readme_path.read_bytes().decode("utf-8")
     replace_stats(readme, "")  # Validate before fetching any repositories.
+    cache_path = ROOT / ".github/stats-cache.json"
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     with tempfile.TemporaryDirectory(prefix="profile-stats-", ignore_cleanup_errors=True) as directory:
-        results = [count_repository(repo, config, Path(directory), args.cloc)
-                   for repo in config["repositories"]]
+        results, refreshed_cache = collect_stats(config, Path(directory), args.cloc, cache)
     # Write only after every repository has been counted successfully.
     block = render_stats(results, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     latest = readme_path.read_bytes().decode("utf-8")
     readme_path.write_bytes(replace_stats(latest, block).encode("utf-8"))
+    cache_path.write_text(json.dumps(refreshed_cache, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

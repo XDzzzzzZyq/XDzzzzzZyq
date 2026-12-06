@@ -40,6 +40,8 @@ Source-code lines on each repository's default branch, counted with [cloc](https
 
 These are repository totals, including collaborative and inherited code—not a measure of my individual contributions. [Counting rules](.github/stats-repos.json) · [Automation setup](.github/STATS.md)
 
+Personal activity counts commits GitHub associates with my account in these default-branch histories. Lines added/deleted measure cumulative edits to all text files, including documentation and generated files; they are separate from the current source-code totals. Shared commits are counted once in the combined activity total.
+
 </details>
 
 ---
