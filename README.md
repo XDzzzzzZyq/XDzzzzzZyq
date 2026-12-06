@@ -2,7 +2,6 @@
 
   <img src="https://readme-typing-svg.herokuapp.com?font=Roboto&weight=900&pause=1000&color=FD9843&center=true&vCenter=true&width=435&lines=Hi+there+%F0%9F%91%8B" alt="Hi there 👋" />
 
-  <p>Welcome to my little corner of the internet.</p>
 
   <p>Computer graphics · Neural rendering · Scientific machine learning</p>
 
@@ -13,10 +12,6 @@
 </div>
 
 ---
-
-### 📊 Code across projects
-
-[![Update project stats](https://github.com/XDzzzzzZyq/XDzzzzzZyq/actions/workflows/project-stats.yml/badge.svg)](https://github.com/XDzzzzzZyq/XDzzzzzZyq/actions/workflows/project-stats.yml)
 
 <!-- PROJECT-STATS:START -->
 <picture>
@@ -76,7 +71,7 @@ Personal activity matches my GitHub account and configured author aliases in the
 
 ---
 
-### ✉️ Contacts
+### Contacts
 
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:xiaodouzizyq@gmail.com)
 [![Blender](https://img.shields.io/badge/Blender-E87D0D?style=flat-square&logo=blender&logoColor=white)](https://projects.blender.org/Zyq-XDz)
