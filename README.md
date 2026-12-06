@@ -11,6 +11,10 @@
 
 </div>
 
+[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:xiaodouzizyq@gmail.com)
+[![Blender](https://img.shields.io/badge/Blender-E87D0D?style=flat-square&logo=blender&logoColor=white)](https://projects.blender.org/Zyq-XDz)
+[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=flat-square&logo=x&logoColor=white)](https://twitter.com/zyq30905782)
+[![Bilibili](https://img.shields.io/badge/Bilibili-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://space.bilibili.com/302469604)
 ---
 
 <!-- PROJECT-STATS:START -->
@@ -21,62 +25,6 @@
   <img width="100%" src="assets/stats/desktop-light.svg" alt="Source size and commit activity across my selected projects; full data below.">
 </picture>
 
-<details>
-<summary>Full numbers &amp; counted commits</summary>
-
-**146,440 lines of code** across **6 selected repositories**.
-
-My activity in these repositories: **1,245 commits** · **+911,966 lines added** · **−505,508 lines deleted**.
-
-| Repository | Code lines | Source files | Snapshot |
-| :--- | ---: | ---: | :--- |
-| [Neurus](https://github.com/XDzZyq/Neurus) | 98,867 | 774 | [`deeaa91`](https://github.com/XDzZyq/Neurus/tree/deeaa91ef04bf5cf22fd3353e1fa80ac24442cfe) |
-| [OpenGL](https://github.com/XDzzzzzZyq/OpengL) | 28,937 | 238 | [`50fcac0`](https://github.com/XDzzzzzZyq/OpengL/tree/50fcac0019fc7e9cb60d8ccc23e1b2c730878a42) |
-| [dku-splat](https://github.com/XDzzzzzZyq/dku-splat) | 3,213 | 39 | [`764dc7f`](https://github.com/XDzzzzzZyq/dku-splat/tree/764dc7f59253875aaedd0af0e2ebddae537ced6f) |
-| [b-pinn-kalman-filter](https://github.com/XDzzzzzZyq/b-pinn-kalman-filter) | 9,368 | 99 | [`6fc2f67`](https://github.com/XDzzzzzZyq/b-pinn-kalman-filter/tree/6fc2f67e2cba2f6db4cbc3c34365555abfe2c0d1) |
-| [PinFuse](https://github.com/yi-zhang-compbio-lab/PinFuse) | 2,589 | 20 | [`1b4ca78`](https://github.com/yi-zhang-compbio-lab/PinFuse/tree/1b4ca780f6a9a65b9f0420e904a208d15caca47d) |
-| [cuda-vision](https://github.com/XDzzzzzZyq/cuda-vision) | 3,466 | 31 | [`008979e`](https://github.com/XDzzzzzZyq/cuda-vision/tree/008979eabe8b515e6660f2248910d1a99ab9e51d) |
-
-<details>
-<summary>My contributions by project</summary>
-
-| Repository | Authored commits | Lines added | Lines deleted |
-| :--- | ---: | ---: | ---: |
-| Neurus | 347 | +490,974 | −295,497 |
-| OpenGL | 628 | +385,818 | −201,508 |
-| dku-splat | 77 | +8,157 | −1,851 |
-| b-pinn-kalman-filter | 77 | +14,292 | −4,950 |
-| PinFuse | 2 | +4,328 | −1 |
-| cuda-vision | 114 | +8,397 | −1,701 |
-
-Shared commits count once in the activity total above; each repository row includes its own history.
-
-</details>
-
-Updated **2026-12-06 UTC** · Refreshed daily by GitHub Actions.
-
-</details>
-<!-- PROJECT-STATS:END -->
-
-<details>
-<summary>What these numbers include</summary>
-
-Source-code lines on each repository's default branch, counted with [cloc](https://github.com/AlDanial/cloc). Includes tests, shaders, build scripts, and notebook code cells; excludes blank lines, comments, notebook outputs, documentation, data files, submodules, and configured dependency/build directories. Identical files at different paths count separately.
-
-These are repository totals, including collaborative and inherited code—not a measure of my individual contributions. [Counting rules](.github/stats-repos.json) · [Automation setup](.github/STATS.md)
-
-Personal activity matches my GitHub account and configured author aliases in these default-branch histories. Lines added/deleted measure cumulative edits to all text files, including documentation and generated files; they are separate from the current source-code totals. Shared commits are counted once in the combined activity total. Commit counts describe recorded activity, not project ownership or the share of code I wrote.
-
-</details>
-
----
-
-### Contacts
-
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:xiaodouzizyq@gmail.com)
-[![Blender](https://img.shields.io/badge/Blender-E87D0D?style=flat-square&logo=blender&logoColor=white)](https://projects.blender.org/Zyq-XDz)
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=flat-square&logo=x&logoColor=white)](https://twitter.com/zyq30905782)
-[![Bilibili](https://img.shields.io/badge/Bilibili-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://space.bilibili.com/302469604)
 
 ---
 
